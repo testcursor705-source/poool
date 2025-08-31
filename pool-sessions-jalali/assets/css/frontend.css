@@ -1,0 +1,223 @@
+/* Pool Sessions Jalali - Frontend Styles */
+.psj-calendar {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    direction: rtl;
+    text-align: right;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.psj-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.psj-gender-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.psj-toggle-btn {
+    padding: 8px 16px;
+    border: 2px solid #dee2e6;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.psj-toggle-btn:hover {
+    border-color: #007cba;
+    background: #f0f8ff;
+}
+
+.psj-toggle-btn.active {
+    background: #007cba;
+    color: white;
+    border-color: #007cba;
+}
+
+.psj-service-select,
+.psj-year-select,
+.psj-month-select {
+    padding: 8px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+.psj-date-picker {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.psj-date-picker label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.psj-calendar-container {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.psj-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: #e9ecef;
+}
+
+.psj-calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #495057;
+    color: white;
+}
+
+.psj-calendar-header > div {
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.psj-calendar-day {
+    background: white;
+    min-height: 120px;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.psj-calendar-day:hover {
+    background: #f8f9fa;
+}
+
+.psj-calendar-day.today {
+    background: #e3f2fd;
+    border: 2px solid #2196f3;
+}
+
+.psj-day-number {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.psj-events {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.psj-event {
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+    transition: all 0.2s ease;
+}
+
+.psj-event.male {
+    background: #e6f3ff;
+    border-color: #b3ddff;
+    color: #174766;
+}
+
+.psj-event.female {
+    background: #ffe6f0;
+    border-color: #ffc2d6;
+    color: #6b1e3a;
+}
+
+.psj-event.all {
+    background: #f0f8f0;
+    border-color: #b8e6b8;
+    color: #2d5a2d;
+}
+
+.psj-event:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.psj-note {
+    display: none;
+    margin-top: 6px;
+    padding: 8px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #856404;
+}
+
+.psj-event[aria-expanded="true"] + .psj-note {
+    display: block;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .psj-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .psj-date-picker {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .psj-calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+        font-size: 12px;
+    }
+    
+    .psj-calendar-day {
+        min-height: 80px;
+        padding: 4px;
+    }
+    
+    .psj-event {
+        font-size: 10px;
+        padding: 2px 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .psj-calendar {
+        padding: 10px;
+    }
+    
+    .psj-controls {
+        padding: 15px;
+    }
+    
+    .psj-calendar-header > div {
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+    
+    .psj-day-number {
+        font-size: 14px;
+    }
+}
